@@ -2,7 +2,9 @@
 
 This is a simple demo of the Forge API by Nous Research. It demonstrates how to use the asynchronous API to trigger a reasoning completion and wait for the result.
 
-If you want to jump straigt to the code, see: [src/forge-api-demo/cli.py](https://github.com/NousResearch/forge-api-demo/blob/main/src/forge-api-demo/cli.py).
+**Examples included:**
+- [cli.py](https://github.com/NousResearch/forge-api-demo/blob/main/src/forge-api-demo/cli.py) - Polling-based completion (initiate, then poll for results)
+- [streaming.py](https://github.com/NousResearch/forge-api-demo/blob/main/src/forge-api-demo/streaming.py) - Streaming completion using Server-Sent Events (SSE)
 
 
 See also:
@@ -55,6 +57,38 @@ Example completion run:
 ```bash
 FORGE_API_KEY=<YOUR_API_KEY> poetry run python src/forge-api-demo/cli.py -p "How much wood would a theoretical 80kg woodchuck chuck assuming lunar gravity and a competitive woodchucking environment?"
 ```
+
+## Streaming Example
+
+For real-time streaming responses using Server-Sent Events (SSE), use the streaming example:
+
+```bash
+> poetry run python src/forge-api-demo/streaming.py -h
+```
+
+Which shows:
+```
+usage: forge-streaming [-h] -p PROMPT [-r {fast,medium,slow}]
+
+Streaming demo of the Forge API by Nous Research. Run with env var FORGE_API_KEY set.
+
+options:
+  -h, --help            show this help message and exit
+  -p PROMPT, --prompt PROMPT
+                        Your prompt.
+  -r {fast,medium,slow}, --reasoning-speed {fast,medium,slow}
+                        The reasoning preset to use: fast/medium/slow. Defaults to medium.
+
+For more information, see: https://forge-api.nousresearch.com/docs
+```
+
+Example streaming run:
+
+```bash
+FORGE_API_KEY=<YOUR_API_KEY> poetry run python src/forge-api-demo/streaming.py -p "Explain quantum entanglement in simple terms"
+```
+
+The streaming example prints tokens as they arrive, providing a more interactive experience compared to the polling-based approach.
 
 
 ## Example outputs
